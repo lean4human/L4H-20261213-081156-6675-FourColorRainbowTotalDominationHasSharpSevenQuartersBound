@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd",
-      "source": {
-        "revision": "faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
-        "path": "README.md",
-        "sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
-        "authors": [
-          "Rija Erveš",
-          "Tadeja Kraner Šumenjak",
-          "Aleksandra Tepeh"
-        ],
-        "locator": "Section Four, Concluding Remarks, Conjecture Fourteen. 第四节“结语”，猜想十四。",
-        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh give an equality example in Proposition Eleven and establish the lower bound under a least-used-color condition in Corollary Thirteen. Erveš、Kraner Šumenjak 和 Tepeh 在命题十一中给出取等实例，并在推论十三中证明满足最少使用颜色条件时的下界。"
-      },
       "reading": {
         "en": {
           "statement": "For every nonempty finite simple undirected graph $G$, is the following inequality true?\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$\n\nThe full conjecture also asserts that the bound is attained by some such graph.",
@@ -37,7 +23,45 @@
           "title": "Erveš、Kraner Šumenjak 和 Tepeh 的四色彩虹全支配数最优下界猜想",
           "value": "此猜想问四色彩虹全支配数与普通支配数之比的普遍最优下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty graph has zero domination number and is excluded by positivity. Isolated vertices are allowed and require labels of size at least two. Disconnected graphs are included.",
+        "correspondence": {
+          "conclusion": "The target asserts the lower bound for every graph with positive denominator and requires a graph in the same domain for which equality holds.",
+          "correspondence": "Ordinary domination tests membership or adjacency. Finite color indices correspond bijectively to the paper’s palette. Natural-number minima and positive cross multiplication preserve the ratio inequality and the equality.",
+          "definitions": "Section One defines ordinary domination, the two local conditions on color labels, the sum of label sizes, and the minimum feasible weight. The frozen Lean definitions encode these directly.",
+          "hypotheses": "Both branches use finite simple undirected graphs and the palette of four colors. The positivity condition on the ordinary domination number gives the domain of the ratio.",
+          "reviewer": "site-review-SSN4jufe4MGo7adCWqHsJuqgiyceQqFfOh5lTRHUVV0",
+          "scope": "The source conjecture has two obligations, a universal lower bound and an equality witness. Proposition Eleven supplies the paper witness and Corollary Thirteen gives a restricted lower bound.",
+          "source_statement": "Section Four, Conjecture Fourteen of the paper by Erveš, Kraner Šumenjak and Tepeh states the sharp lower bound of seven quarters for the four-color rainbow total domination ratio."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines both domination invariants locally. The source attribution relies on Section One, Proposition Eleven, Corollary Thirteen and the original Conjecture Fourteen.",
+        "domains": "The vertex type is finite and adjacency is symmetric and irreflexive. The four colors are represented by the corresponding finite index type and relabeling preserves all conditions.",
+        "evidence": {
+          "audit_sha256": "b4b2fe8fba7f9befc78b68bad8b8de4d253682a1f6226e2eeedd397207c4ff33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c0c322c74b0bf7143614cf32b108020c08bf3d115b2370398f21209e2ea954e3"
+        },
+        "nonvacuity": "The entire vertex set supplies a dominating set and two fixed colors at each vertex supply a feasible labeling. Both minima exist on finite graphs and the source provides a nonempty equality example.",
+        "preparer": "site-publication-faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+        "reviewer": "site-review-SSN4jufe4MGo7adCWqHsJuqgiyceQqFfOh5lTRHUVV0",
+        "source_sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
+        "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd"
+      },
+      "source": {
+        "authors": [
+          "Rija Erveš",
+          "Tadeja Kraner Šumenjak",
+          "Aleksandra Tepeh"
+        ],
+        "locator": "Section Four, Concluding Remarks, Conjecture Fourteen. 第四节“结语”，猜想十四。",
+        "path": "README.md",
+        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh give an equality example in Proposition Eleven and establish the lower bound under a least-used-color condition in Corollary Thirteen. Erveš、Kraner Šumenjak 和 Tepeh 在命题十一中给出取等实例，并在推论十三中证明满足最少使用颜色条件时的下界。",
+        "revision": "faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+        "sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532"
+      },
+      "state": "ready",
+      "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd"
     }
   }
 }

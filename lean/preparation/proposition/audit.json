@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full set may include isolated vertices and dominates them by membership. The empty vertex type has domination number zero.",
+      "clause": "ordinary-domination",
+      "conclusion": "The all-vertex disjunction is equivalent to requiring a neighbor in the set at every vertex outside it, and the infimum therefore matches the ordinary domination number.",
+      "definitions": "The size parameter is the cardinality of a dominating vertex set, and the ordinary domination number is the least such size.",
+      "dependencies": "The fragment uses Mathlib simple adjacency, finite sets and the natural-number infimum for cardinalities.",
+      "hypotheses": "The graph has finite vertex type in the target, so each subset of vertices can be represented by a finset.",
+      "nonvacuity": "The set of all vertices is a feasible dominating set, so the infimum is over a nonempty set of natural numbers and is attained.",
+      "quantifiers": "Every vertex is tested for membership in the candidate set or for adjacency to a member. The minimum ranges over all finite sets satisfying that condition.",
+      "scope_and_credit": "This is ordinary domination from Section One of the paper by Erveš, Kraner Šumenjak and Tepeh, and supplies the denominator of their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty labels and labels using every color belong to the codomain, including at isolated vertices before feasibility is tested.",
+      "clause": "label-domain",
+      "conclusion": "The type of the label function represents precisely assignments of color subsets to vertices and supplies the domain for both local conditions.",
+      "definitions": "The finite type of color indices represents the paper’s palette by the bijection sending each index to its one-based color number.",
+      "dependencies": "Mathlib supplies the finite color type and finite subsets. The adjacency references in the feasibility conditions implement open neighborhoods.",
+      "hypotheses": "The helper allows a natural number of colors, and the two branches of the frozen conjecture both specialize that number to four.",
+      "nonvacuity": "There are four distinct colors in the specialization, so assigning the same two-element label at every vertex yields a feasible function.",
+      "quantifiers": "The label is a function defined on every vertex, with an arbitrary finite subset of the fixed palette at each vertex.",
+      "scope_and_credit": "Section One defines the palette and labels, and Conjecture Fourteen fixes four colors in both the universal and existential clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex cannot bear an empty label with four colors, as there is no neighbor to witness any of the colors.",
+      "clause": "empty-label",
+      "conclusion": "Because the union is contained in the palette by type, coverage of every color is equivalent to equality of that union with the palette.",
+      "definitions": "Open neighborhood membership is adjacency, and the union of neighbor labels is tested by requiring membership of every available color.",
+      "dependencies": "The condition uses finite color membership and simple graph adjacency, which is irreflexive and symmetric.",
+      "hypotheses": "The color coverage test is imposed at an empty-labeled vertex, with all labels already contained in the fixed palette.",
+      "nonvacuity": "A labeling with two colors at each vertex is feasible and makes the empty-label implication vacuous at each vertex.",
+      "quantifiers": "Every empty-labeled vertex and every color are universally quantified. For each such pair a neighboring witness is existentially quantified.",
+      "scope_and_credit": "This is the first local requirement in the paper’s definition of a rainbow total dominating function in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an isolated vertex a singleton is impossible. Labels of size at least two are permitted there, as on the rest of the graph.",
+      "clause": "singleton-and-larger-labels",
+      "conclusion": "The conjunction captures both local conditions, including the absence of any further condition on labels of size two or larger.",
+      "definitions": "Equality to a singleton means the label contains exactly that one color. At the adjacent vertex the same color may appear in a larger label.",
+      "dependencies": "The fragment uses singleton equality and membership of finite color sets along the simple graph adjacency relation.",
+      "hypotheses": "An empty label activates the first implication, a singleton activates the second, and a label with at least two colors activates neither.",
+      "nonvacuity": "An adjacent pair with the same singleton label demonstrates the neighboring witness condition. Uniform two-color labels also give feasibility on every graph.",
+      "quantifiers": "The second implication tests every vertex and color. When a singleton label occurs, the condition requires an adjacent witness carrying that color.",
+      "scope_and_credit": "This is the second local requirement of Section One, with the treatment of larger labels following from the two antecedents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the weight is zero. Isolated vertices in a nonempty graph are admissible and need labels of at least two colors.",
+      "clause": "rainbow-weight-and-minimum",
+      "conclusion": "A nonempty set of feasible natural weights has a least element, so the infimum represents the minimum specified in the source.",
+      "definitions": "Label size is finite-set cardinality, and the rainbow total domination number is the least feasible total weight.",
+      "dependencies": "Finite summation and the natural-number infimum come from Mathlib. The weight set uses the source-equivalent local feasibility predicate.",
+      "hypotheses": "The finite vertex type enumerates each vertex once, and the feasible functions are those satisfying both local label conditions.",
+      "nonvacuity": "At four colors the uniform two-color assignment gives a feasible weight, including on graphs with isolated vertices.",
+      "quantifiers": "The weight sums the label size over every vertex. The infimum ranges over weights with an existentially witnessed feasible assignment.",
+      "scope_and_credit": "The weight and its minimum follow Section One and the target specializes this construction to four colors for the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph is outside the ratio domain. Graphs with isolated vertices and disconnected graphs remain covered whenever they have a vertex.",
+      "clause": "universal-four-color-bound",
+      "conclusion": "Multiplying the source inequality by four and by the positive domination number yields seven times ordinary domination at most four times the rainbow total domination number.",
+      "definitions": "The denominator is the ordinary domination number, and the numerator is the rainbow total domination number for a palette of four colors.",
+      "dependencies": "The translation uses the two finite-graph minima and positive cross multiplication. The paper’s special-case results add no formal hypothesis.",
+      "hypotheses": "Positive domination number is equivalent to a nonempty vertex set, since only the empty graph can have the empty set as a dominating set.",
+      "nonvacuity": "The singleton graph already has a positive denominator and feasible labels, so the universal implication has inputs satisfying its hypothesis.",
+      "quantifiers": "The first conjunct quantifies over vertex types with a finite enumeration and every simple graph on each type.",
+      "scope_and_credit": "This is the unrestricted lower-bound clause of Section Four, Conjecture Fourteen. Corollary Thirteen establishes it under a separate condition on a least-used color.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity conjunct prevents the empty graph from witnessing the equality through two zero values.",
+      "clause": "attainment",
+      "conclusion": "Equality after positive cross multiplication is exactly attainment of the proposed ratio, and the target conjoins it with the universal bound.",
+      "definitions": "It uses the same ordinary and four-color rainbow total domination numbers as the universal conjunct, with the same palette size.",
+      "dependencies": "The formulation refers only to the two definitions of the minima. Proposition Eleven provides paper evidence for the witness without becoming a Lean assumption.",
+      "hypotheses": "The witness has positive ordinary domination number, which ensures it is a nonempty graph and the ratio can be evaluated.",
+      "nonvacuity": "Proposition Eleven gives a concrete graph with ordinary domination number eight and four-color rainbow total domination number fourteen.",
+      "quantifiers": "The second conjunct requires an existential witness consisting of a finite vertex type, its enumeration and a simple graph.",
+      "scope_and_credit": "The equality clause comes from the paper’s statement that the bound is tight. Proposition Eleven is credited to the same three authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c0c322c74b0bf7143614cf32b108020c08bf3d115b2370398f21209e2ea954e3",
+  "repository": "lean4human/L4H-20261213-081156-6675-FourColorRainbowTotalDominationHasSharpSevenQuartersBound",
+  "reviewer_operation": "site-review-SSN4jufe4MGo7adCWqHsJuqgiyceQqFfOh5lTRHUVV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean jointly cover the full statement of Conjecture Fourteen. The clause audit accounts for the ordinary domination minimum, the palette and both local rainbow total conditions, the weight minimum, positive-domain cross multiplication of the universal bound, and attainment on a finite nonempty graph. Proposition Eleven proves attainment in the paper, and Corollary Thirteen covers a restricted class, leaving the unrestricted inequality as the open part of the source conjecture.",
+  "source_digest": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
+  "target_id": "proposition"
+}

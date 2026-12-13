@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A set $D\\subseteq V(G)$ is dominating if each vertex outside $D$ has a neighbor in $D$. The domination number $\\gamma(G)$ is the minimum of $|D|$ over all dominating sets.",
+      "id": "ordinary-domination",
+      "lean_fragment": "def isRainbowProblemDominatingSet {V : Type*} (G : SimpleGraph V)\n    (D : Finset V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\nnoncomputable def rainbowProblemDominationNumber {V : Type*} (G : SimpleGraph V) : Nat :=\n  sInf {n | ∃ D : Finset V, isRainbowProblemDominatingSet G D ∧ D.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[k]=\\{1,\\ldots,k\\}$ and let $N_G(v)$ be the open neighborhood of $v$. A $k$-rainbow total dominating function assigns a subset $f(v)\\subseteq [k]$ to each vertex.",
+      "id": "label-domain",
+      "lean_fragment": "private def isRainbowTotalLabeling {V : Type*} (G : SimpleGraph V) {k : Nat}\n    (f : V → Finset (Fin k)) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $f(v)=\\varnothing$, then $\\bigcup_{u\\in N_G(v)} f(u)=[k]$.",
+      "id": "empty-label",
+      "lean_fragment": "(∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $f(v)=\\{i\\}$, there is a neighbor $u\\in N_G(v)$ with $i\\in f(u)$. A label with at least two colors imposes no further condition.",
+      "id": "singleton-and-larger-labels",
+      "lean_fragment": "(∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u) ∧\n  (∀ v (i : Fin k), f v = {i} → ∃ u, G.Adj v u ∧ i ∈ f u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\gamma_{k\\mathrm{rt}}(G)$ is the minimum weight $\\sum_{v\\in V(G)}|f(v)|$ over all such functions.",
+      "id": "rainbow-weight-and-minimum",
+      "lean_fragment": "private def rainbowTotalLabelingWeight {V : Type*} [Fintype V] {k : Nat}\n    (f : V → Finset (Fin k)) : Nat :=\n  Finset.univ.sum fun v => (f v).card\n\nprivate noncomputable def rainbowTotalDominationNumber {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : Nat) : Nat :=\n  sInf {w | ∃ f : V → Finset (Fin k),\n    isRainbowTotalLabeling G f ∧ rainbowTotalLabelingWeight f = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty finite simple undirected graph $G$, is the following inequality true?\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$",
+      "id": "universal-four-color-bound",
+      "lean_fragment": "(∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    0 < rainbowProblemDominationNumber G →\n      7 * rainbowProblemDominationNumber G ≤ 4 * rainbowTotalDominationNumber G 4) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full conjecture also asserts that the bound is attained by some such graph.",
+      "id": "attainment",
+      "lean_fragment": "(∃ (V : Type) (finiteVertices : Fintype V) (G : SimpleGraph V),\n    0 < rainbowProblemDominationNumber G ∧\n      7 * rainbowProblemDominationNumber G =\n        4 * @rainbowTotalDominationNumber V finiteVertices G 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement includes the lower bound for every graph in the ratio domain and the existence of a graph attaining it. It expresses the ratio and its equality case by positive cross multiplication of the two domination numbers.",
+      "credit": "Rija Erveš, Tadeja Kraner Šumenjak and Aleksandra Tepeh proposed Conjecture Fourteen. Their Proposition Eleven gives a graph attaining the ratio of seven quarters, and Corollary Thirteen proves the bound when an optimal labeling uses its least-used color on a number of vertices at most one quarter of the ordinary domination number.",
+      "motivation": "The conjecture asks for the sharp lower bound for the ratio of the four-color rainbow total domination number to the ordinary domination number over nonempty finite simple graphs.",
+      "statement": "For every nonempty finite simple undirected graph $G$, is the following inequality true?\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$\n\nThe full conjecture also asserts that the bound is attained by some such graph.",
+      "title": "Erveš, Kraner Šumenjak and Tepeh’s sharp lower bound for four-color rainbow total domination"
+    },
+    "zh": {
+      "contribution": "形式化同时表达比值定义域上对所有图成立的下界与存在取等图两项义务。由于普通支配数为正，两个分支均用交叉相乘表述。",
+      "credit": "Rija Erveš、Tadeja Kraner Šumenjak 和 Aleksandra Tepeh 提出猜想十四。三位作者在命题十一给出达到四分之七的图，并在推论十三证明，当存在最优标号使其使用最少的颜色所出现的顶点数至多为普通支配数的四分之一时，下界成立。",
+      "motivation": "猜想询问在所有非空有限简单无向图上，四色彩虹全支配数与普通支配数之比的最优下界是否为四分之七。",
+      "statement": "对每个非空的有限简单无向图 $G$，下列不等式是否成立？\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$\n\n完整猜想还断言存在这样的图使不等式取等。",
+      "title": "Erveš、Kraner Šumenjak 和 Tepeh 的四色彩虹全支配数最优下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-081156-6675-FourColorRainbowTotalDominationHasSharpSevenQuartersBound",
+  "review_scope": {
+    "boundary_cases": "The empty graph has zero domination number and is excluded by positivity. Isolated vertices are allowed and require labels of size at least two. Disconnected graphs are included.",
+    "correspondence": {
+      "conclusion": "The target asserts the lower bound for every graph with positive denominator and requires a graph in the same domain for which equality holds.",
+      "correspondence": "Ordinary domination tests membership or adjacency. Finite color indices correspond bijectively to the paper’s palette. Natural-number minima and positive cross multiplication preserve the ratio inequality and the equality.",
+      "definitions": "Section One defines ordinary domination, the two local conditions on color labels, the sum of label sizes, and the minimum feasible weight. The frozen Lean definitions encode these directly.",
+      "hypotheses": "Both branches use finite simple undirected graphs and the palette of four colors. The positivity condition on the ordinary domination number gives the domain of the ratio.",
+      "reviewer": "site-review-SSN4jufe4MGo7adCWqHsJuqgiyceQqFfOh5lTRHUVV0",
+      "scope": "The source conjecture has two obligations, a universal lower bound and an equality witness. Proposition Eleven supplies the paper witness and Corollary Thirteen gives a restricted lower bound.",
+      "source_statement": "Section Four, Conjecture Fourteen of the paper by Erveš, Kraner Šumenjak and Tepeh states the sharp lower bound of seven quarters for the four-color rainbow total domination ratio."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines both domination invariants locally. The source attribution relies on Section One, Proposition Eleven, Corollary Thirteen and the original Conjecture Fourteen.",
+    "domains": "The vertex type is finite and adjacency is symmetric and irreflexive. The four colors are represented by the corresponding finite index type and relabeling preserves all conditions.",
+    "nonvacuity": "The entire vertex set supplies a dominating set and two fixed colors at each vertex supply a feasible labeling. Both minima exist on finite graphs and the source provides a nonempty equality example.",
+    "preparer": "site-publication-faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+    "reviewer": "site-review-SSN4jufe4MGo7adCWqHsJuqgiyceQqFfOh5lTRHUVV0",
+    "source_sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
+    "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rija Erveš",
+      "Tadeja Kraner Šumenjak",
+      "Aleksandra Tepeh"
+    ],
+    "locator": "Section Four, Concluding Remarks, Conjecture Fourteen. 第四节“结语”，猜想十四。",
+    "path": "README.md",
+    "prior_credit": "Erveš, Kraner Šumenjak and Tepeh give an equality example in Proposition Eleven and establish the lower bound under a least-used-color condition in Corollary Thirteen. Erveš、Kraner Šumenjak 和 Tepeh 在命题十一中给出取等实例，并在推论十三中证明满足最少使用颜色条件时的下界。",
+    "revision": "faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+    "sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532"
+  },
+  "source_digest": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
+  "sources": {
+    "README.md": {
+      "sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef isRainbowProblemDominatingSet {V : Type*} (G : SimpleGraph V)\n    (D : Finset V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\nnoncomputable def rainbowProblemDominationNumber {V : Type*} (G : SimpleGraph V) : Nat :=\n  sInf {n | ∃ D : Finset V, isRainbowProblemDominatingSet G D ∧ D.card = n}\n\nprivate def isRainbowTotalLabeling {V : Type*} (G : SimpleGraph V) {k : Nat}\n    (f : V → Finset (Fin k)) : Prop :=\n  (∀ v, f v = ∅ → ∀ i : Fin k, ∃ u, G.Adj v u ∧ i ∈ f u) ∧\n  (∀ v (i : Fin k), f v = {i} → ∃ u, G.Adj v u ∧ i ∈ f u)\n\nprivate def rainbowTotalLabelingWeight {V : Type*} [Fintype V] {k : Nat}\n    (f : V → Finset (Fin k)) : Nat :=\n  Finset.univ.sum fun v => (f v).card\n\nprivate noncomputable def rainbowTotalDominationNumber {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (k : Nat) : Nat :=\n  sInf {w | ∃ f : V → Finset (Fin k),\n    isRainbowTotalLabeling G f ∧ rainbowTotalLabelingWeight f = w}\n\ndef wishpool_target_prop : Prop :=\n  (∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    0 < rainbowProblemDominationNumber G →\n      7 * rainbowProblemDominationNumber G ≤ 4 * rainbowTotalDominationNumber G 4) ∧\n  (∃ (V : Type) (finiteVertices : Fintype V) (G : SimpleGraph V),\n    0 < rainbowProblemDominationNumber G ∧\n      7 * rainbowProblemDominationNumber G =\n        4 * @rainbowTotalDominationNumber V finiteVertices G 4)\n",
+    "state": "preparing",
+    "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd"
+  },
+  "target_id": "proposition"
+}
