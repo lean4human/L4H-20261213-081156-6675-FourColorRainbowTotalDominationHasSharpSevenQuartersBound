@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-081156-6675-FourColorRainbowTotalDominationHasSharpSevenQuartersBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f21e44d4b97b3b08e37e0b41549abbe78157bb5b7572e11d92ed67e18c7cfedd",
+      "source": {
+        "revision": "faef8a0fcec5abbd1fee9aabb7a426efbceb1ed7",
+        "path": "README.md",
+        "sha256": "49d5ebae520b61e62226cbbd283bd2c74efb423d6fd0dca7a54e6f4631b11532",
+        "authors": [
+          "Rija Erveš",
+          "Tadeja Kraner Šumenjak",
+          "Aleksandra Tepeh"
+        ],
+        "locator": "Section Four, Concluding Remarks, Conjecture Fourteen. 第四节“结语”，猜想十四。",
+        "prior_credit": "Erveš, Kraner Šumenjak and Tepeh give an equality example in Proposition Eleven and establish the lower bound under a least-used-color condition in Corollary Thirteen. Erveš、Kraner Šumenjak 和 Tepeh 在命题十一中给出取等实例，并在推论十三中证明满足最少使用颜色条件时的下界。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonempty finite simple undirected graph $G$, is the following inequality true?\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$\n\nThe full conjecture also asserts that the bound is attained by some such graph.",
+          "title": "Erveš, Kraner Šumenjak and Tepeh’s sharp lower bound for four-color rainbow total domination",
+          "value": "The conjecture asks for the exact universal lower bound on the ratio of four-color rainbow total domination to ordinary domination."
+        },
+        "zh": {
+          "statement": "对每个非空的有限简单无向图 $G$，下列不等式是否成立？\n\n$$\\frac{\\gamma_{4\\mathrm{rt}}(G)}{\\gamma(G)}\\ge\\frac74.$$\n\n完整猜想还断言存在这样的图使不等式取等。",
+          "title": "Erveš、Kraner Šumenjak 和 Tepeh 的四色彩虹全支配数最优下界猜想",
+          "value": "此猜想问四色彩虹全支配数与普通支配数之比的普遍最优下界。"
+        }
+      }
+    }
+  }
 }
